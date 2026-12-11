@@ -140,13 +140,21 @@ if echo "\$WRT_CONFIG" | grep -Eiq "X86|64|86"; then
   uciq commit network
 
   # DHCP / RA（不开放 IPv6，这里不做 relay，不做奇怪的 ndp/ra relay）
-  ensure_list dhcp.lan.dhcp_option "6,223.5.5.5,1.1.1.1,119.29.29.29,8.8.8.8,114.114.114.114"
+  ensure_list dhcp.lan.dhcp_option "6,192.168.50.1"
   uciq set "dhcp.lan.ra=server"
   uciq set "dhcp.lan.dhcpv6=server"
   uciq set "dhcp.lan.ndp=disabled"
   uciq set "dhcp.lan.ra_management=1"
   uciq set "dhcp.lan.ra_default=1"
   uciq set "dhcp.lan.ra_flags=none"
+
+  uciq set dhcp.@dnsmasq[0].noresolv='1'
+  uciq -q delete dhcp.@dnsmasq[0].server
+  uciq add_list dhcp.@dnsmasq[0].server='223.5.5.5'
+  uciq add_list dhcp.@dnsmasq[0].server='119.29.29.29'
+  uciq add_list dhcp.@dnsmasq[0].server='180.76.76.76'
+  uciq -q delete dhcp.@dnsmasq[0].min_cache_ttl
+  uciq set dhcp.@dnsmasq[0].nonegcache='0'
 
   # 静态租约
   ensure_dhcp_host home_srv "HOME-SRV" "90:2e:16:bd:0b:cc" "192.168.50.8"
@@ -215,13 +223,21 @@ if echo "\$WRT_CONFIG" | grep -Eiq "R68"; then
   # DHCP / RA
   uciq set "dhcp.lan.start=150"
   uciq set "dhcp.lan.limit=100"
-  ensure_list dhcp.lan.dhcp_option "6,223.5.5.5,1.1.1.1,119.29.29.29,8.8.8.8,114.114.114.114"
+  ensure_list dhcp.lan.dhcp_option "6,192.168.50.1"
   uciq set "dhcp.lan.ra=server"
   uciq set "dhcp.lan.dhcpv6=server"
   uciq set "dhcp.lan.ndp=disabled"
   uciq set "dhcp.lan.ra_management=1"
   uciq set "dhcp.lan.ra_default=1"
   uciq set "dhcp.lan.ra_flags=none"
+
+  uciq set dhcp.@dnsmasq[0].noresolv='1'
+  uciq -q delete dhcp.@dnsmasq[0].server
+  uciq add_list dhcp.@dnsmasq[0].server='223.5.5.5'
+  uciq add_list dhcp.@dnsmasq[0].server='119.29.29.29'
+  uciq add_list dhcp.@dnsmasq[0].server='180.76.76.76'
+  uciq -q delete dhcp.@dnsmasq[0].min_cache_ttl
+  uciq set dhcp.@dnsmasq[0].nonegcache='0'
   uciq commit dhcp
 
   # Firewall redirects (DNAT)
@@ -247,13 +263,21 @@ if echo "\$WRT_CONFIG" | grep -Eiq "ROCK"; then
 
   uciq set "dhcp.lan.start=150"
   uciq set "dhcp.lan.limit=100"
-  ensure_list dhcp.lan.dhcp_option "6,223.5.5.5,1.1.1.1,119.29.29.29,8.8.8.8,114.114.114.114"
+  ensure_list dhcp.lan.dhcp_option "6,192.168.50.1"
   uciq set "dhcp.lan.ra=server"
   uciq set "dhcp.lan.dhcpv6=server"
   uciq set "dhcp.lan.ndp=disabled"
   uciq set "dhcp.lan.ra_management=1"
   uciq set "dhcp.lan.ra_default=1"
   uciq set "dhcp.lan.ra_flags=none"
+
+  uciq set dhcp.@dnsmasq[0].noresolv='1'
+  uciq -q delete dhcp.@dnsmasq[0].server
+  uciq add_list dhcp.@dnsmasq[0].server='223.5.5.5'
+  uciq add_list dhcp.@dnsmasq[0].server='119.29.29.29'
+  uciq add_list dhcp.@dnsmasq[0].server='180.76.76.76'
+  uciq -q delete dhcp.@dnsmasq[0].min_cache_ttl
+  uciq set dhcp.@dnsmasq[0].nonegcache='0'
   uciq commit dhcp
 
   # Firewall redirects (DNAT)
