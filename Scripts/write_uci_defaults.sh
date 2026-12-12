@@ -152,7 +152,7 @@ if echo "\$WRT_CONFIG" | grep -Eiq "x86|amd64|64bit"; then
   # ESXi Web 
   ensure_redirect esxi_http    8096  "192.168.50.11"  80    "tcp"
   # WuSuo
-  ensure_redirect wusuo 15637 "192.168.50.8" 15637 "tcp"
+  ensure_redirect wusuo 15637 "192.168.50.8" 15637 "tcp udp"
   uciq commit firewall
   # LuCI 语言
   uciq set "luci.main.lang=en"
