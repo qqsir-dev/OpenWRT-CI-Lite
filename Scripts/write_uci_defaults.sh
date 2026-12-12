@@ -147,6 +147,7 @@ if echo "\$WRT_CONFIG" | grep -Eiq "X86|64|86"; then
   uciq set "dhcp.lan.ra_management=1"
   uciq set "dhcp.lan.ra_default=1"
   uciq set "dhcp.lan.ra_flags=none"
+  uciq set “dhcp.@dnsmasq[0].min_cache_ttl=0”
 
   # 静态租约
   ensure_dhcp_host home_srv "HOME-SRV" "90:2e:16:bd:0b:cc" "192.168.50.8"
@@ -222,6 +223,7 @@ if echo "\$WRT_CONFIG" | grep -Eiq "R68"; then
   uciq set "dhcp.lan.ra_management=1"
   uciq set "dhcp.lan.ra_default=1"
   uciq set "dhcp.lan.ra_flags=none"
+  uciq set “dhcp.@dnsmasq[0].min_cache_ttl=0”
   uciq commit dhcp
 
   # Firewall redirects (DNAT)
@@ -254,6 +256,7 @@ if echo "\$WRT_CONFIG" | grep -Eiq "ROCK"; then
   uciq set "dhcp.lan.ra_management=1"
   uciq set "dhcp.lan.ra_default=1"
   uciq set "dhcp.lan.ra_flags=none"
+  uciq set “dhcp.@dnsmasq[0].min_cache_ttl=0”
   uciq commit dhcp
 
   # Firewall redirects (DNAT)
