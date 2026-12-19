@@ -33,7 +33,7 @@ jobs:
       #max-parallel: 3
       matrix:
         CONFIG: [ROCKCHIP, X86, R68S]
-        SOURCE: [immortalwrt/immortalwrt]
+        SOURCE: [VIKINGYFY/immortalwrt]
         BRANCH: [master]
 
     #调用公用编译核心WRT-CORE.yml
