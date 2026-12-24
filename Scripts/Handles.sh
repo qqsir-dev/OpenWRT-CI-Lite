@@ -81,7 +81,7 @@ if [ -d *"OpenClash"* ]; then
 
 #   GEO_IP="https://github.com/Loyalsoldier/v2ray-rules-dat/raw/release/geoip.dat"
 
-    cd ./OpenClash/luci-app-openclash/root/etc/openclash/ || exit 1
+    cd $PACKAGE_PATH/OpenClash/luci-app-openclash/root/etc/openclash/ || exit 1
     curl -sL -o Model.bin https://github.com/vernesong/mihomo/releases/download/LightGBM-Model/Model.bin && echo "OpenClash Model.bin done!" || exit 1
     curl -sL -o Country.mmdb "$GEO_MMDB" && echo "✅ OpenClash Country.mmdb done!" || exit 1
     curl -sL -o GeoSite.dat "$GEO_SITE" && echo "✅ OpenClash GeoSite.dat done!" || exit 1
