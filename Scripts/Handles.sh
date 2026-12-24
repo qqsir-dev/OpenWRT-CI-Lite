@@ -26,9 +26,9 @@ FIX "gnutls" "$GNUTLS_FILE" sed -i '/package.mk/a CONFIGURE_ARGS += --without-tp
 
 # 预置OpenClash smart内核和数据
 cd $PACKAGE_PATH
-if [ -d *"OpenClash"* ]; then
+if [ -d "OpenClash" ]; then
 #   CORE_VER="https://raw.githubusercontent.com/vernesong/OpenClash/core/dev/core_version"
-    CORE_TYPE=$(echo $WRT_CONFIG | grep -Eiq "64|86" && echo "amd64" || echo "arm64")
+    CORE_TYPE=$(echo $WRT_CONFIG | grep -Eiq "x86|amd64|64bit" && echo "amd64" || echo "arm64")
 #   CORE_TUN_VER=$(curl -sL $CORE_VER | sed -n "2{s/\r$//;p;q}")
 
     # 设置仓库信息
