@@ -25,6 +25,7 @@ GNUTLS_FILE="$FEEDS_PATH/packages/libs/gnutls/Makefile"
 FIX "gnutls" "$GNUTLS_FILE" sed -i '/package.mk/a CONFIGURE_ARGS += --without-tpm2' "$GNUTLS_FILE"
 
 # 预置OpenClash smart内核和数据
+cd $PACKAGE_PATH
 if [ -d *"OpenClash"* ]; then
 #   CORE_VER="https://raw.githubusercontent.com/vernesong/OpenClash/core/dev/core_version"
     CORE_TYPE=$(echo $WRT_CONFIG | grep -Eiq "64|86" && echo "amd64" || echo "arm64")
@@ -81,7 +82,7 @@ if [ -d *"OpenClash"* ]; then
 
 #   GEO_IP="https://github.com/Loyalsoldier/v2ray-rules-dat/raw/release/geoip.dat"
 
-    cd $PACKAGE_PATH/OpenClash/luci-app-openclash/root/etc/openclash/ || exit 1
+    cd ./OpenClash/luci-app-openclash/root/etc/openclash/ || exit 1
     curl -sL -o Model.bin https://github.com/vernesong/mihomo/releases/download/LightGBM-Model/Model.bin && echo "OpenClash Model.bin done!" || exit 1
     curl -sL -o Country.mmdb "$GEO_MMDB" && echo "✅ OpenClash Country.mmdb done!" || exit 1
     curl -sL -o GeoSite.dat "$GEO_SITE" && echo "✅ OpenClash GeoSite.dat done!" || exit 1
@@ -100,14 +101,14 @@ if [ -d *"OpenClash"* ]; then
         exit 1
     fi
 
-    cd "$PACKAGE_PATH" && echo "✅ OpenClash smart core, Model and data have been updated!" || exit 1
+    echo "✅ OpenClash smart core, Model and data have been updated!" || exit 1
 fi
 
 # 修改argon主题字体和颜色
 ARGON_FILE="$PACKAGE_PATH/luci-theme-argon/luci-app-argon-config/root/etc/config/argon"
 # 单独复制背景图，不在FIX函数内
 cp -f "$GITHUB_WORKSPACE/pics/bg1.jpg" "$PACKAGE_PATH/luci-theme-argon/htdocs/luci-static/argon/background/bg1.jpg"
-FIX "theme-argon" "$ARGON_FILE" sed -i "s/primary .*/primary '#31a1a1'/g; s/'0.2'/'0.5'/g; s/'none'/'bing'/g; s/'600'/'normal'/g" "$ARGON_FILE"
+FIX "theme-argon" "$ARGON_FILE" sed -i "s/primary '.*'/primary '#31a1a1'/g; s/'0.2'/'0.5'/g; s/'none'/'bing'/g; s/'600'/'normal'/g" "$ARGON_FILE"
 
 # 修改mini-diskmanager菜单位置
 NDM_FILE="$PACKAGE_PATH/luci-app-mini-diskmanager/luci-app-mini-diskmanager/root/usr/share/luci/menu.d/luci-app-mini-diskmanager.json"
