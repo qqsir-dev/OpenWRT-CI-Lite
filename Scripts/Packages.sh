@@ -36,6 +36,7 @@ UPDATE_PACKAGE() {
 	if [[ “$PKG_SPECIAL” == "pkg" ]]; then
 		find $REPO_PATH/*/ -maxdepth 3 -type d -iname "*$PKG_NAME*" -prune -exec cp -rf {} ./package \;
 		rm -rf $REPO_PATH
+	fi
 }
 
 # 调用示例
