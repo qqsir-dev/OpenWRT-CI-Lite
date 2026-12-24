@@ -1,4 +1,5 @@
 #!/bin/bash
+# SPDX-License-Identifier: MIT
 
 #安装和更新软件包
 UPDATE_PACKAGE() {
