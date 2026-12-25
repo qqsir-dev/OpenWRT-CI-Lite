@@ -26,7 +26,7 @@ FIX "gnutls" "$GNUTLS_FILE" sed -i '/package.mk/a CONFIGURE_ARGS += --without-tp
 
 # 预置OpenClash smart内核和数据
 cd $PACKAGE_PATH
-if [ -d "OpenClash" ]; then
+if [ -d "luci-app-openclash" ]; then
 #   CORE_VER="https://raw.githubusercontent.com/vernesong/OpenClash/core/dev/core_version"
     CORE_TYPE=$(echo $WRT_CONFIG | grep -Eiq "x86|amd64|64bit" && echo "amd64" || echo "arm64")
 #   CORE_TUN_VER=$(curl -sL $CORE_VER | sed -n "2{s/\r$//;p;q}")
@@ -82,7 +82,7 @@ if [ -d "OpenClash" ]; then
 
 #   GEO_IP="https://github.com/Loyalsoldier/v2ray-rules-dat/raw/release/geoip.dat"
 
-    cd ./OpenClash/luci-app-openclash/root/etc/openclash/ || exit 1
+    cd ./luci-app-openclash/root/etc/openclash/ || exit 1
     curl -sL -o Model.bin https://github.com/vernesong/mihomo/releases/download/LightGBM-Model/Model.bin && echo "OpenClash Model.bin done!" || exit 1
     curl -sL -o Country.mmdb "$GEO_MMDB" && echo "✅ OpenClash Country.mmdb done!" || exit 1
     curl -sL -o GeoSite.dat "$GEO_SITE" && echo "✅ OpenClash GeoSite.dat done!" || exit 1
