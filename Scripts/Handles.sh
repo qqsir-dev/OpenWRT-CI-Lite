@@ -109,7 +109,7 @@ cd "$ROOT_DIR"
 ARGON_FILE="$PACKAGE_PATH/luci-theme-argon/luci-app-argon-config/root/etc/config/argon"
 # 单独复制背景图，不在FIX函数内
 cp -f "$GITHUB_WORKSPACE/pics/bg1.jpg" "$PACKAGE_PATH/luci-theme-argon/htdocs/luci-static/argon/background/bg1.jpg"
-FIX "theme-argon" "$ARGON_FILE" sed -i "s/primary '.*'/primary '#31a1a1'/g; s/'0.2'/'0.5'/g; s/'none'/'bing'/g; s/'600'/'normal'/g" "$ARGON_FILE"
+FIX "luci-theme-argon" "$ARGON_FILE" sed -i "s/primary '.*'/primary '#31a1a1'/g; s/'0.2'/'0.5'/g; s/'none'/'bing'/g; s/'600'/'normal'/g" "$ARGON_FILE"
 
 # 修改mini-diskmanager菜单位置
 NDM_FILE="$PACKAGE_PATH/luci-app-mini-diskmanager/luci-app-mini-diskmanager/root/usr/share/luci/menu.d/luci-app-mini-diskmanager.json"
