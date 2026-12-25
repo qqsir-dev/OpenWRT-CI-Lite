@@ -99,6 +99,11 @@ uciq set system.@system[0].timezone='CST-8'
 uciq set system.@system[0].zonename='Asia/Shanghai'
 uciq commit system
 # ============================================================
+# 默认主题（来自变量 WRT_THEME，所有设备通用）
+# ============================================================
+uciq set "luci.main.mediaurlbase=/luci-static/$WRT_THEME"
+uciq commit luci
+# ============================================================
 # X86 (matrix= X86)
 # ============================================================
 if echo "\$WRT_CONFIG" | grep -Eiq "x86|amd64|64bit"; then
