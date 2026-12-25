@@ -107,6 +107,7 @@ fi
 # 修改argon主题字体和颜色
 ARGON_FILE="$PACKAGE_PATH/luci-theme-argon/luci-app-argon-config/root/etc/config/argon"
 # 单独复制背景图，不在FIX函数内
+ls -la ./package/luci-theme-argon/htdocs/luci-static/argon/
 cp -f "$GITHUB_WORKSPACE/pics/bg1.jpg" "$PACKAGE_PATH/luci-theme-argon/htdocs/luci-static/argon/background/bg1.jpg"
 FIX "theme-argon" "$ARGON_FILE" sed -i "s/primary '.*'/primary '#31a1a1'/g; s/'0.2'/'0.5'/g; s/'none'/'bing'/g; s/'600'/'normal'/g" "$ARGON_FILE"
 
