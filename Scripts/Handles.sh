@@ -25,6 +25,7 @@ GNUTLS_FILE="$FEEDS_PATH/packages/libs/gnutls/Makefile"
 FIX "gnutls" "$GNUTLS_FILE" sed -i '/package.mk/a CONFIGURE_ARGS += --without-tpm2' "$GNUTLS_FILE"
 
 # 预置OpenClash smart内核和数据
+ROOT_DIR="$PWD"
 cd $PACKAGE_PATH
 if [ -d "luci-app-openclash" ]; then
 #   CORE_VER="https://raw.githubusercontent.com/vernesong/OpenClash/core/dev/core_version"
@@ -101,9 +102,9 @@ if [ -d "luci-app-openclash" ]; then
         exit 1
     fi
 
-    cd "$ROOT_DIR" && echo "✅ OpenClash smart core, Model and data have been updated!" || exit 1
+     echo "✅ OpenClash smart core, Model and data have been updated!" || exit 1
 fi
-
+cd "$ROOT_DIR"
 # 修改argon主题字体和颜色
 ARGON_FILE="$PACKAGE_PATH/luci-theme-argon/luci-app-argon-config/root/etc/config/argon"
 # 单独复制背景图，不在FIX函数内
