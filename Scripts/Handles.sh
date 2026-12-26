@@ -121,7 +121,7 @@ FIX "luci-theme-argon" "$ARGON_FILE" sed -i \
 	"$ARGON_FILE"
 
 # 修改carbon主题Logo
-mkdir -p "$PACKAGE_PATH/luci-theme-carbon/htdocs/luci-static/carbon/custom"
+mkdir -p "$PACKAGE_PATH/luci-theme-carbon/htdocs/luci-static/carbon/custom/"
 cp -f "$GITHUB_WORKSPACE/pics/GWRT-logo-v10.svg" "$PACKAGE_PATH/luci-theme-carbon/htdocs/luci-static/carbon/custom/logo.svg"
 echo "theme-carbon LOGO has been customized!"
 
