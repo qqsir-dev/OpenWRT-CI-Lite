@@ -118,9 +118,10 @@ FIX "luci-theme-argon" "$ARGON_FILE" sed -i \
 	-e "s/'10'/'3'/" \
 	"$ARGON_FILE"
 
-# 修改carbon主题字体和颜色
-cp -f "$GITHUB_WORKSPACE/pics/GWRT-logo-v10.svg" "$PACKAGE_PATH/luci-theme-carbon/htdocs/luci-static/carbon/logo.svg"
-echo "theme-carbon background has been customized!"
+# 修改carbon主题Logo
+mkdir -p "$PACKAGE_PATH/luci-theme-carbon/htdocs/luci-static/carbon/custom“
+cp -f "$GITHUB_WORKSPACE/pics/GWRT-logo-v10.svg" "$PACKAGE_PATH/luci-theme-carbon/htdocs/luci-static/carbon/custom/logo.svg"
+echo "theme-carbon LOGO has been customized!"
 
 # 修改mini-diskmanager菜单位置
 NDM_FILE="$PACKAGE_PATH/luci-app-mini-diskmanager/luci-app-mini-diskmanager/root/usr/share/luci/menu.d/luci-app-mini-diskmanager.json"
