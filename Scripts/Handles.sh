@@ -108,7 +108,7 @@ cd "$ROOT_DIR"
 
 # 修改argon主题字体和颜色和LOGO
 ARGON_FILE="$PACKAGE_PATH/luci-theme-argon/root/etc/config/argon"
-# 单独复制背景图，不在FIX函数内
+# 单独复制背景图，和LOGO，不在FIX函数内
 cp -f "$GITHUB_WORKSPACE/pics/bg1.jpg" "$PACKAGE_PATH/luci-theme-argon/htdocs/luci-static/argon/background/bg1.jpg"
 echo "theme-argon background has been customized!"
 cp -f "$GITHUB_WORKSPACE/pics/GWRT-logo-v10.svg" "$PACKAGE_PATH/luci-theme-argon/htdocs/luci-static/argon/img/argon.svg"
