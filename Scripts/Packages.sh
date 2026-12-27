@@ -23,10 +23,10 @@ UPDATE_PACKAGE() {
 		if [ -n "$FOUND_DIRS" ]; then
 			while read -r DIR; do
 				rm -rf "$DIR"
-				echo "Delete directory: $DIR"
+				echo "✅ Delete directory: $DIR"
 			done <<< "$FOUND_DIRS"
 		else
-			echo "Not fonud directory: $NAME"
+			echo "❌ Not fonud directory: $NAME"
 		fi
 	done
 
