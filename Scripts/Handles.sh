@@ -14,9 +14,9 @@ FIX() {
 
 	echo " "
 	if "$@"; then
-		echo "$NAME has been fixed!"
+		echo "✅ $NAME has been fixed!"
 	else
-		echo "$NAME fix failed; continuing!"
+		echo "❌ $NAME fix failed; continuing!"
 	fi
 }
 
@@ -110,9 +110,9 @@ cd "$ROOT_DIR"
 ARGON_FILE="$PACKAGE_PATH/luci-theme-argon/root/etc/config/argon"
 # 单独复制背景图，和LOGO，不在FIX函数内
 cp -f "$GITHUB_WORKSPACE/pics/bg1.jpg" "$PACKAGE_PATH/luci-theme-argon/htdocs/luci-static/argon/background/bg1.jpg"
-echo "theme-argon background has been customized!"
+echo "✅ theme-argon background has been customized!"
 cp -f "$GITHUB_WORKSPACE/pics/GWRT-logo-v10.svg" "$PACKAGE_PATH/luci-theme-argon/htdocs/luci-static/argon/img/argon.svg"
-echo "theme-argon LOGO has been customized!"
+echo "✅ theme-argon LOGO has been customized!"
 FIX "luci-theme-argon" "$ARGON_FILE" sed -i \
 	-e "s/option online_wallpaper '.*'/option online_wallpaper 'bing'/" \
 	-e "s/'classic'/'centered'/" \
@@ -123,7 +123,7 @@ FIX "luci-theme-argon" "$ARGON_FILE" sed -i \
 # 修改carbon主题Logo
 mkdir -p "$PACKAGE_PATH/luci-theme-carbon/htdocs/luci-static/carbon/custom/"
 cp -f "$GITHUB_WORKSPACE/pics/GWRT-logo-v10.svg" "$PACKAGE_PATH/luci-theme-carbon/htdocs/luci-static/carbon/custom/logo.svg"
-echo "theme-carbon LOGO has been customized!"
+echo "✅ theme-carbon LOGO has been customized!"
 
 # 修改mini-diskmanager菜单位置
 NDM_FILE="$PACKAGE_PATH/luci-app-mini-diskmanager/luci-app-mini-diskmanager/root/usr/share/luci/menu.d/luci-app-mini-diskmanager.json"
