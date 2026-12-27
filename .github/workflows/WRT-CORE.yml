@@ -193,12 +193,12 @@ jobs:
           elif echo "$WRT_CONFIG" | grep -Eiq "68"; then
             FILE_PATH="ddns-go/fhome/ddns-go-config.yaml"
           else
-            echo "WRT_CONFIG=$WRT_CONFIG 不需要私有配置，跳过"
+            echo "✅ WRT_CONFIG=$WRT_CONFIG No private configuration required; skip."
             exit 0
           fi
 
           if [ -z "${PRIVATE_TOKEN:-}" ]; then
-            echo "未设置 GH_TOKEN（需要 Contents: Read 权限的 PAT），无法读取私有仓库 qqsir-dev/config"
+            echo "❌ GH_TOKEN is not set, so private repositories cannot be accessed."
             exit 1
           fi
 
@@ -212,7 +212,7 @@ jobs:
             -o "$OUT"
 
           test -s "$OUT"
-          echo "${FILE_PATH} Download completed to $OUT ($(wc -c < "$OUT") Byte)"
+          echo "✅ ${FILE_PATH} Download completed to $OUT ($(wc -c < "$OUT") Byte)"
 
       - name: Inject PPPoE into uci-defaults
         env:
